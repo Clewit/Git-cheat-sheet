@@ -1,0 +1,91 @@
+ <!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git Cheat Sheet</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f9f9f7; color: #1a1a18; margin: 0; padding: 2rem; }
+    h1 { font-size: 22px; font-weight: 500; margin: 0 0 1.5rem; }
+    .section { margin-bottom: 1.5rem; }
+    .section-title { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: #888780; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 0.5px solid #d3d1c7; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .cmd { background: #f1efe8; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; }
+    .cmd code { font-family: monospace; font-size: 12px; color: #185fa5; }
+    .cmd span { font-size: 12px; color: #5f5e5a; line-height: 1.4; }
+    .warn { font-size: 11px; color: #ba7517; margin-top: 2px; }
+    @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Git Cheat Sheet</h1>
+
+  <div class="section">
+    <p class="section-title">Setup</p>
+    <div class="grid">
+      <div class="cmd"><code>git config --global user.name "Name"</code><span>Benutzername setzen</span></div>
+      <div class="cmd"><code>git config --global user.email "mail"</code><span>E-Mail setzen</span></div>
+      <div class="cmd"><code>git init</code><span>Neues Repository erstellen</span></div>
+      <div class="cmd"><code>git clone &lt;url&gt;</code><span>Repository klonen</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Remote</p>
+    <div class="grid">
+      <div class="cmd"><code>git remote add origin &lt;url&gt;</code><span>Remote verknüpfen</span></div>
+      <div class="cmd"><code>git remote -v</code><span>Remotes anzeigen</span></div>
+      <div class="cmd"><code>git remote set-url origin &lt;url&gt;</code><span>Remote URL ändern</span></div>
+      <div class="cmd"><code>git remote remove origin</code><span>Remote entfernen</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Änderungen</p>
+    <div class="grid">
+      <div class="cmd"><code>git status</code><span>Dateistatus anzeigen</span></div>
+      <div class="cmd"><code>git add .</code><span>Alle Änderungen stagen</span></div>
+      <div class="cmd"><code>git add &lt;datei&gt;</code><span>Einzelne Datei stagen</span></div>
+      <div class="cmd"><code>git diff</code><span>Änderungen anzeigen</span></div>
+      <div class="cmd"><code>git commit -m "nachricht"</code><span>Commit erstellen</span></div>
+      <div class="cmd"><code>git commit --amend</code><span>Letzten Commit bearbeiten</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Push & Pull</p>
+    <div class="grid">
+      <div class="cmd"><code>git push</code><span>Änderungen hochladen</span></div>
+      <div class="cmd"><code>git push -u origin main</code><span>Ersten Push mit Tracking</span></div>
+      <div class="cmd"><code>git pull</code><span>Änderungen herunterladen</span></div>
+      <div class="cmd"><code>git pull --rebase</code><span>Pull mit Rebase</span></div>
+      <div class="cmd"><code>git pull --allow-unrelated-histories</code><span>Verschiedene Historien mergen</span></div>
+      <div class="cmd"><code>git push --force</code><span>Force push <span class="warn">⚠ Vorsicht!</span></span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Branches</p>
+    <div class="grid">
+      <div class="cmd"><code>git branch</code><span>Branches anzeigen</span></div>
+      <div class="cmd"><code>git branch &lt;name&gt;</code><span>Branch erstellen</span></div>
+      <div class="cmd"><code>git checkout &lt;name&gt;</code><span>Branch wechseln</span></div>
+      <div class="cmd"><code>git checkout -b &lt;name&gt;</code><span>Branch erstellen & wechseln</span></div>
+      <div class="cmd"><code>git branch -M main</code><span>Branch umbenennen</span></div>
+      <div class="cmd"><code>git merge &lt;branch&gt;</code><span>Branch mergen</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Historie & Rückgängig</p>
+    <div class="grid">
+      <div class="cmd"><code>git log</code><span>Commit-Historie anzeigen</span></div>
+      <div class="cmd"><code>git log --oneline</code><span>Kompakte Historie</span></div>
+      <div class="cmd"><code>git reset HEAD~1</code><span>Letzten Commit rückgängig</span></div>
+      <div class="cmd"><code>git stash</code><span>Änderungen zwischenspeichern</span></div>
+      <div class="cmd"><code>git stash pop</code><span>Stash wiederherstellen</span></div>
+      <div class="cmd"><code>git config pull.rebase false</code><span>Pull-Strategie setzen</span></div>
+    </div>
+  </div>
+</body>
+</html>
