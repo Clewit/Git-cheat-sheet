@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  # --- FRONTEND ---
+  frontend:
+    build: ./frontend
+    container_name: lizzard_frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    depends_on:
+      - backend
+
+  # --- DJANGO BACKEND ---
+  backend:
+    build: ./backend
+    container_name: lizzard_backend
+    ports:
+      - "8000:8000" # Jetzt auf Port 8000 für Django
+    volumes:
+      - ./backend:/app
